@@ -4,43 +4,44 @@
       "cases": 400,
       "mismatches": 0,
       "coverage": 1.0,
-      "planted_bugs": 21,
-      "caught": 20,
-      "caught_by_3_smoke_tests": 18.2,
+      "planted_bugs": 24,
+      "caught": 23,
+      "caught_by_3_smoke_tests": 20.6,
       "not_caught": [
-        "line 106: GtE became Gt"
+        "line 119: GtE became Gt"
       ]
     },
     "meter": {
       "cases": 400,
       "mismatches": 0,
       "coverage": 1.0,
-      "planted_bugs": 46,
-      "caught": 39,
-      "caught_by_3_smoke_tests": 23.0,
+      "planted_bugs": 47,
+      "caught": 40,
+      "caught_by_3_smoke_tests": 23.8,
       "not_caught": [
-        "line 104: rounding dropped",
-        "line 105: Lt became LtE",
-        "line 105: Gt became GtE",
-        "line 98: LtE became Lt",
-        "line 105: constant 50 increased by 1",
-        "line 98: constant 500 increased by 1",
-        "line 105: constant 10 increased by 1"
+        "line 109: rounding dropped",
+        "line 110: Lt became LtE",
+        "line 110: Gt became GtE",
+        "line 103: LtE became Lt",
+        "line 110: constant 50 increased by 1",
+        "line 103: constant 500 increased by 1",
+        "line 110: constant 10 increased by 1"
       ]
     },
     "payroll": {
       "cases": 400,
       "mismatches": 0,
       "coverage": 1.0,
-      "planted_bugs": 42,
-      "caught": 37,
-      "caught_by_3_smoke_tests": 22.4,
+      "planted_bugs": 44,
+      "caught": 38,
+      "caught_by_3_smoke_tests": 20.4,
       "not_caught": [
-        "line 106: Gt became GtE",
-        "line 114: LtE became Lt",
-        "line 114: constant 200 increased by 1",
-        "line 116: LtE became Lt",
-        "line 116: constant 1000 increased by 1"
+        "line 116: Gt became GtE",
+        "line 116: constant 40 increased by 1",
+        "line 124: LtE became Lt",
+        "line 124: constant 200 increased by 1",
+        "line 126: LtE became Lt",
+        "line 126: constant 1000 increased by 1"
       ]
     },
     "stock": {
@@ -57,7 +58,7 @@
       ]
     }
   },
-  "planted_bugs": 145,
-  "caught": 0.8897,
-  "caught_by_3_smoke_tests": 0.6345
+  "planted_bugs": 151,
+  "caught": 0.8874,
+  "caught_by_3_smoke_tests": 0.6172
 }

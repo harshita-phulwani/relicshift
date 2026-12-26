@@ -12,13 +12,13 @@
 
 ## Results
 
-<p align="center"><img src="docs/results.svg" alt="Bar chart: generated tests catch 89 percent of planted bugs, three smoke tests catch 63 percent" width="100%"></p>
+<p align="center"><img src="docs/results.svg" alt="Bar chart: generated tests catch 89 percent of planted bugs, three smoke tests catch 62 percent" width="100%"></p>
 
 | Program | Cases that match | Lines covered | Planted bugs caught |
 |---|---|---|---|
-| [loan](examples/loan.cbl) | 400 of 400 | 100% | 20 of 21 |
-| [meter](examples/meter.cbl) | 400 of 400 | 100% | 39 of 46 |
-| [payroll](examples/payroll.cbl) | 400 of 400 | 100% | 37 of 42 |
+| [loan](examples/loan.cbl) | 400 of 400 | 100% | 23 of 24 |
+| [meter](examples/meter.cbl) | 400 of 400 | 100% | 40 of 47 |
+| [payroll](examples/payroll.cbl) | 400 of 400 | 100% | 38 of 44 |
 | [stock](examples/stock.cbl) | 400 of 400 | 100% | 33 of 36 |
 
 Most bugs that slip through sit exactly on a boundary, such as `<=` against `<` at one specific amount. `verify` lists each one.
@@ -35,8 +35,8 @@ relicshift migrate examples/payroll.cbl -o payroll.py
 
 ```text
 PAYROLL: 300/300 cases match, 100% of statement lines covered
-  mutation test: 37/42 planted bugs caught
-    not caught, line 105: Gt became GtE
+  mutation test: 38/44 planted bugs caught
+    not caught, line 116: Gt became GtE
     ...
 ```
 
@@ -77,7 +77,7 @@ flowchart LR
 ```
 
 - **Two implementations.** The interpreter and the generated code do their arithmetic in different ways, so they are unlikely to share a mistake.
-- **A third opinion.** CI also compiles the examples with [GnuCOBOL](https://gnucobol.sourceforge.io/) and compares the real output. Run it yourself with `relicshift verify --cobc`.
+- **A third opinion.** CI also compiles the examples with [GnuCOBOL](https://gnucobol.sourceforge.io/) and compares the real output. It caught a wrong assumption about how `ACCEPT` reads typed decimals, so relicshift now refuses that case. Run it yourself with `relicshift verify --cobc`.
 - **No guessing.** Unsupported code stops with a line number.
 
 <details>
@@ -85,7 +85,7 @@ flowchart LR
 
 - **Data:** `PIC 9 S V X A`, edited pictures with `Z , . -`, `VALUE`, `OCCURS` on elementary items, 88 levels, fixed and free format.
 - **Statements:** `MOVE`, `ADD`, `SUBTRACT`, `MULTIPLY`, `DIVIDE`, `COMPUTE`, `ROUNDED`, `ON SIZE ERROR`, `IF`, `EVALUATE`, `PERFORM` (paragraph, inline, `TIMES`, `UNTIL`, `VARYING`), `DISPLAY`, `ACCEPT`, `STOP RUN`.
-- **Not yet:** files, `COPY`, `CALL`, SQL, `GO TO`, `REDEFINES`, tables of groups, group moves.
+- **Not yet:** files, `COPY`, `CALL`, SQL, `GO TO`, `REDEFINES`, tables of groups, group moves, `ACCEPT` into a field with decimals.
 
 </details>
 

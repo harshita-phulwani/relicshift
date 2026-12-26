@@ -7,6 +7,8 @@
            05  WS-GRADE        PIC X.
                88  IS-MANAGER  VALUE "M".
                88  IS-STAFF    VALUE "S" "T".
+           05  WS-TENTHS       PIC 9(4).
+           05  WS-CENTS        PIC 9(5).
            05  WS-HOURS        PIC 9(3)V9.
            05  WS-RATE         PIC 9(3)V99.
        01  WS-GROSS            PIC 9(6)V99.
@@ -17,8 +19,10 @@
        PROCEDURE DIVISION.
        MAIN-PARA.
            ACCEPT WS-GRADE.
-           ACCEPT WS-HOURS.
-           ACCEPT WS-RATE.
+           ACCEPT WS-TENTHS.
+           ACCEPT WS-CENTS.
+           DIVIDE WS-TENTHS BY 10 GIVING WS-HOURS.
+           DIVIDE WS-CENTS BY 100 GIVING WS-RATE.
            IF NOT IS-MANAGER AND NOT IS-STAFF
                DISPLAY "UNKNOWN GRADE " WS-GRADE
                STOP RUN

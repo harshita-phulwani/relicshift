@@ -75,10 +75,10 @@ class Semantics(unittest.TestCase):
 
 class Refusals(unittest.TestCase):
     def test_unsupported_code_names_the_line(self):
-        for code in ("GO TO MAIN-PARA.", "PERFORM A THRU B.", 'CALL "X".', "MOVE 1 TO NOPE.", "PERFORM NOWHERE."):
+        for code in ("GO TO MAIN-PARA.", "PERFORM A THRU B.", 'CALL "X".', "MOVE 1 TO NOPE.", "PERFORM NOWHERE.", "ACCEPT D."):
             with self.assertRaises(CobolError) as caught:
-                parse(program("77 A PIC 9.", code))
-            self.assertEqual(caught.exception.line, 8, code)
+                parse(program("77 A PIC 9.\n77 D PIC 9V99.", code))
+            self.assertEqual(caught.exception.line, 9, code)
 
 
 class Verification(unittest.TestCase):
