@@ -15,17 +15,17 @@
       "cases": 400,
       "mismatches": 0,
       "coverage": 1.0,
-      "planted_bugs": 47,
-      "caught": 40,
-      "caught_by_3_smoke_tests": 23.8,
+      "planted_bugs": 49,
+      "caught": 42,
+      "caught_by_3_smoke_tests": 26.0,
       "not_caught": [
-        "line 109: rounding dropped",
-        "line 110: Lt became LtE",
-        "line 110: Gt became GtE",
-        "line 103: LtE became Lt",
-        "line 110: constant 50 increased by 1",
-        "line 103: constant 500 increased by 1",
-        "line 110: constant 10 increased by 1"
+        "line 111: rounding dropped",
+        "line 112: Lt became LtE",
+        "line 112: Gt became GtE",
+        "line 105: LtE became Lt",
+        "line 112: constant 50 increased by 1",
+        "line 105: constant 500 increased by 1",
+        "line 112: constant 10 increased by 1"
       ]
     },
     "payroll": {
@@ -58,7 +58,7 @@
       ]
     }
   },
-  "planted_bugs": 151,
-  "caught": 0.8874,
-  "caught_by_3_smoke_tests": 0.6172
+  "planted_bugs": 153,
+  "caught": 0.8889,
+  "caught_by_3_smoke_tests": 0.6235
 }

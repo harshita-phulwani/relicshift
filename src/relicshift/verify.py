@@ -91,21 +91,17 @@ class InputMaker:
             if fitting and rng.random() < 0.8:
                 return rng.choice(fitting)
             return "".join(rng.choices("ABCXYZ", k=rng.randint(1, p.size)))
-        unit, top = 10 ** p.places, 10 ** (p.whole + p.places) - 1
+        top = 10 ** p.whole - 1  # the parser only allows unsigned whole numbers as input
         roll = rng.random()
         if roll < 0.15:
             value = rng.choice([0, 1, top, top // 2])
         elif roll < 0.55 and self.numbers:
-            whole, _, part = rng.choice(self.numbers).lstrip("-").partition(".")
-            value = int(whole or 0) * unit + int(part.ljust(p.places, "0")[:p.places] or 0) + rng.choice([-1, 0, 1])
+            value = int(rng.choice(self.numbers).lstrip("-").partition(".")[0] or 0) + rng.choice([-1, 0, 1])
         elif roll < 0.8:
-            value = rng.randint(0, min(top, 50 * unit))
+            value = rng.randint(0, min(top, 50))
         else:
             value = rng.randint(0, top)
-        value = max(0, min(top, value))
-        sign = "-" if p.signed and rng.random() < 0.3 and value else ""
-        digits = str(value).zfill(p.whole + p.places)
-        return sign + digits[:p.whole] + ("." + digits[p.whole:] if p.places else "")
+        return str(max(0, min(top, value))).zfill(p.whole)
 
 
 def make_cases(program: Program, count: int, seed: int = 0) -> tuple[list[Case], int, set[int]]:

@@ -6,7 +6,8 @@
        77  WS-PREVIOUS      PIC 9(5).
        77  WS-CURRENT       PIC 9(5).
        77  WS-UNITS         PIC S9(6).
-       77  WS-CENTS         PIC S9(5).
+       77  WS-FEE           PIC 9(5).
+       77  WS-CREDIT        PIC 9(5).
        77  WS-ADJUST        PIC S9(3)V99.
        77  WS-BILL          PIC S9(6)V99.
        77  WS-TYPE          PIC X(4).
@@ -15,8 +16,9 @@
            ACCEPT WS-TYPE.
            ACCEPT WS-PREVIOUS.
            ACCEPT WS-CURRENT.
-           ACCEPT WS-CENTS.
-           DIVIDE WS-CENTS BY 100 GIVING WS-ADJUST.
+           ACCEPT WS-FEE.
+           ACCEPT WS-CREDIT.
+           COMPUTE WS-ADJUST = (WS-FEE - WS-CREDIT) / 100.
            COMPUTE WS-UNITS = WS-CURRENT - WS-PREVIOUS.
            IF WS-UNITS IS LESS THAN 0
                ADD 100000 TO WS-UNITS

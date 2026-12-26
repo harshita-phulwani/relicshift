@@ -17,7 +17,7 @@
 | Program | Cases that match | Lines covered | Planted bugs caught |
 |---|---|---|---|
 | [loan](examples/loan.cbl) | 400 of 400 | 100% | 23 of 24 |
-| [meter](examples/meter.cbl) | 400 of 400 | 100% | 40 of 47 |
+| [meter](examples/meter.cbl) | 400 of 400 | 100% | 42 of 49 |
 | [payroll](examples/payroll.cbl) | 400 of 400 | 100% | 38 of 44 |
 | [stock](examples/stock.cbl) | 400 of 400 | 100% | 33 of 36 |
 
@@ -40,9 +40,7 @@ PAYROLL: 300/300 cases match, 100% of statement lines covered
     ...
 ```
 
-<table>
-<tr><th>COBOL in</th><th>Python out</th></tr>
-<tr><td>
+COBOL in:
 
 ```cobol
 IF WS-HOURS > 40 AND IS-STAFF
@@ -50,16 +48,13 @@ IF WS-HOURS > 40 AND IS-STAFF
         GIVING WS-EXTRA-HOURS
 ```
 
-</td><td>
+Python out:
 
 ```python
 if (self.ws_hours > D("40") and (...)):
     self.ws_extra_hours = num(
         self.ws_hours - D("40"), 3, 1)
 ```
-
-</td></tr>
-</table>
 
 The output is one file that needs only the standard library.
 
@@ -77,7 +72,7 @@ flowchart LR
 ```
 
 - **Two implementations.** The interpreter and the generated code do their arithmetic in different ways, so they are unlikely to share a mistake.
-- **A third opinion.** CI also compiles the examples with [GnuCOBOL](https://gnucobol.sourceforge.io/) and compares the real output. It caught a wrong assumption about how `ACCEPT` reads typed decimals, so relicshift now refuses that case. Run it yourself with `relicshift verify --cobc`.
+- **A third opinion.** CI also compiles the examples with [GnuCOBOL](https://gnucobol.sourceforge.io/) and compares the real output. It caught a wrong assumption about how `ACCEPT` reads decimals and minus signs, so relicshift now refuses both. Run it yourself with `relicshift verify --cobc`.
 - **No guessing.** Unsupported code stops with a line number.
 
 <details>
@@ -85,7 +80,7 @@ flowchart LR
 
 - **Data:** `PIC 9 S V X A`, edited pictures with `Z , . -`, `VALUE`, `OCCURS` on elementary items, 88 levels, fixed and free format.
 - **Statements:** `MOVE`, `ADD`, `SUBTRACT`, `MULTIPLY`, `DIVIDE`, `COMPUTE`, `ROUNDED`, `ON SIZE ERROR`, `IF`, `EVALUATE`, `PERFORM` (paragraph, inline, `TIMES`, `UNTIL`, `VARYING`), `DISPLAY`, `ACCEPT`, `STOP RUN`.
-- **Not yet:** files, `COPY`, `CALL`, SQL, `GO TO`, `REDEFINES`, tables of groups, group moves, `ACCEPT` into a field with decimals.
+- **Not yet:** files, `COPY`, `CALL`, SQL, `GO TO`, `REDEFINES`, tables of groups, group moves, `ACCEPT` into a field with decimals or a sign.
 
 </details>
 

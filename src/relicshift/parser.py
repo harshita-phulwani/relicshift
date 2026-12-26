@@ -437,9 +437,9 @@ class Parser:
             self.fail("ACCEPT ... FROM is not supported")
         if self.fields[target[1]].pic.kind == "edited":
             self.fail("ACCEPT into an edited field is not supported")
-        if self.fields[target[1]].pic.places:  # GnuCOBOL drops the decimals; others may not
-            self.fail(f"ACCEPT into {target[1]} is not supported, because compilers read decimals differently. "
-                      "Accept a whole number and divide it")
+        if self.fields[target[1]].pic.places or self.fields[target[1]].pic.signed:
+            self.fail(f"ACCEPT into {target[1]} is not supported, because compilers read typed decimals and signs "
+                      "differently. Accept an unsigned whole number and convert it")
         return {"target": target}
 
     def s_stop(self) -> dict:
